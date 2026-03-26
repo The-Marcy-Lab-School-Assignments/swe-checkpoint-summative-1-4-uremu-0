@@ -22,7 +22,28 @@
 // What you'll need: document.querySelector, element.innerHTML, element.textContent,
 // document.createElement, element.setAttribute, element.append, array iteration.
 export const renderRecipes = (recipes) => {
-  // TODO 1
+  const recipesList = document.querySelector('#recipes-list');
+  const recipeCount = document.querySelector('#recipe-count');
+
+  recipesList.innerHTML = '';
+  recipeCount.textContent = recipes.length;
+
+  recipes.forEach((recipe) => {
+    const recipeItem = document.createElement('li');
+    const image = document.createElement('img');
+    const name = document.createElement('h3');
+    const details = document.createElement('p');
+    const rating = document.createElement('p');
+
+    image.setAttribute('src', recipe.image);
+    image.setAttribute('alt', recipe.name);
+    name.textContent = recipe.name;
+    details.textContent = `${recipe.cuisine} · ${recipe.difficulty}`;
+    rating.textContent = `★ ${recipe.rating}`;
+
+    recipeItem.append(image, name, details, rating);
+    recipesList.append(recipeItem);
+  });
 };
 
 // renderError(message) — shows an error message on the page when something
@@ -34,5 +55,14 @@ export const renderRecipes = (recipes) => {
 // What you'll need: document.querySelector, element.textContent,
 // element.classList.add, element.classList.remove.
 export const renderError = (message) => {
-  // TODO 2
+  const errorMessage = document.querySelector('#error-message');
+
+  if (message) {
+    errorMessage.textContent = message;
+    errorMessage.classList.remove('hidden');
+    return;
+  }
+
+  errorMessage.textContent = '';
+  errorMessage.classList.add('hidden');
 };

@@ -12,9 +12,7 @@ class RecipeCollection {
 
   // addRecipe(recipe) — adds a recipe object to this collection.
   addRecipe(recipe) {
-    // TODO 2
-
-    this.#recipes.push(recipe)
+    this.#recipes.push(recipe);
   }
 
   // getAll() — returns a copy of all recipes so external code cannot
