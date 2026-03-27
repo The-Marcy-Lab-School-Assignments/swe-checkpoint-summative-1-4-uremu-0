@@ -96,3 +96,176 @@ button {
    Feel free to add additional styles beyond these
    requirements to make your app look great!
    ============================================= */
+
+body {
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  color: var(--color-primary-dark);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+}
+
+#search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+#search-form label {
+  font-weight: bold;
+}
+
+#search-input,
+#search-form button {
+  font: inherit;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius);
+}
+
+#search-input {
+  min-width: 220px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+#search-form button,
+.filter-btn {
+  border: 1px solid transparent;
+  background-color: var(--color-primary);
+  color: #fff;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#search-form button:hover,
+.filter-btn:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+aside,
+#recipes-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+aside {
+  padding: 1.25rem 1rem;
+}
+
+#recipes-section {
+  padding: 1.25rem 1rem;
+}
+
+#recipes-section h2,
+aside h2 {
+  margin-bottom: 1rem;
+}
+
+#filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.filter-btn {
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+}
+
+.filter-btn.active {
+  background-color: var(--color-primary-dark);
+}
+
+#recipes-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+#recipes-list li {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #fffaf5 0%, #ffffff 100%);
+  box-shadow: var(--shadow);
+}
+
+#recipes-list img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+#recipes-list h3 {
+  color: var(--color-primary-dark);
+}
+
+#recipes-list p {
+  color: var(--color-text-muted);
+}
+
+#recipes-list p:last-child {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+footer {
+  padding: 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  main {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 2rem;
+  }
+
+  aside {
+    flex: 0 0 240px;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  #recipes-section {
+    flex: 1;
+  }
+
+  #recipes-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  #recipes-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
